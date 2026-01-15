@@ -1,7 +1,6 @@
 using MessagePack;
-using OpenTrenches.Scripting.Multiplayer;
 
-namespace OpenTrenches.Scripting.Multiplayer;
+namespace OpenTrenches.Common.Multiplayer;
 
 [MessagePackObject]
 [Union(0, typeof(CreateDatagram))]

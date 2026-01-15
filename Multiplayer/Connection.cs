@@ -12,7 +12,7 @@
 // using System.Threading.Tasks;
 // using Godot;
 
-// namespace OpenTrenches.Scripting.Multiplayer;
+// namespace OpenTrenches.Common.Multiplayer;
 // public class Connection : INetworkConnectionAdapter
 // {
 

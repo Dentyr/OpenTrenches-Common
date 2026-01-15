@@ -1,7 +1,7 @@
 using System.Net;
 using System.Reflection.Metadata;
 
-namespace OpenTrenches.Scripting.Multiplayer;
+namespace OpenTrenches.Common.Multiplayer;
 public static class NetworkDefines
 {
     public const ushort ServerPort = 1912;

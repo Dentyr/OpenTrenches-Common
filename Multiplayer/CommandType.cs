@@ -1,7 +1,7 @@
 using System;
 using MessagePack;
 
-namespace OpenTrenches.Scripting.Multiplayer;
+namespace OpenTrenches.Common.Multiplayer;
 
 public enum CommandType : byte
 {

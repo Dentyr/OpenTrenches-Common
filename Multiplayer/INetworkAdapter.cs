@@ -2,9 +2,9 @@ using System;
 using System.Net;
 using System.Threading.Tasks;
 using LiteNetLib;
-using OpenTrenches.Scripting.Multiplayer;
+using OpenTrenches.Common.Multiplayer;
 
-namespace OpenTrenches.Scripting.Multiplayer;
+namespace OpenTrenches.Common.Multiplayer;
 
 /// <summary>
 /// Represents an alive connection to an endpoint, and the necessary functions for <see cref="OpenTrenches"/>

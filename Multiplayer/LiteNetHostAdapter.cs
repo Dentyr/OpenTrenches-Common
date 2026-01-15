@@ -2,7 +2,7 @@
 using LiteNetLib;
 using LiteNetLib.Utils;
 
-namespace OpenTrenches.Scripting.Multiplayer;
+namespace OpenTrenches.Common.Multiplayer;
 
 public class LiteNetServerAdapter : IServerNetworkAdapter
 {

@@ -1,5 +1,5 @@
 
-namespace OpenTrenches.Scripting.Multiplayer;
+namespace OpenTrenches.Common.Multiplayer;
 
 /// <summary>
 /// Represents a host, and the necessary functions for <see cref="OpenTrenches"/> to connect with other hosts.

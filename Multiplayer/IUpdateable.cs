@@ -1,6 +1,6 @@
 using MessagePack;
 
-namespace OpenTrenches.Scripting.Multiplayer;
+namespace OpenTrenches.Common.Multiplayer;
 
 public interface IUpdateable<UpdateType>
 {

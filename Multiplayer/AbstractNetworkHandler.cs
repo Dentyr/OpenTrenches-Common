@@ -1,8 +1,8 @@
 using System;
 using System.Numerics;
-using OpenTrenches.Scripting.Multiplayer;
+using OpenTrenches.Common.Multiplayer;
 
-namespace OpenTrenches.Scripting.Multiplayer;
+namespace OpenTrenches.Common.Multiplayer;
 
 public abstract class AbstractNetworkHandler
 {
