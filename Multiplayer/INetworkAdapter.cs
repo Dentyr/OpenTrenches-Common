@@ -1,8 +1,5 @@
-using System;
 using System.Net;
-using System.Threading.Tasks;
-using LiteNetLib;
-using OpenTrenches.Common.Multiplayer;
+using OpenTrenches.Common.Contracts;
 
 namespace OpenTrenches.Common.Multiplayer;
 

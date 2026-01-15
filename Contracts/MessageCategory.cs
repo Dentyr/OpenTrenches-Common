@@ -1,4 +1,4 @@
-namespace OpenTrenches.Common.Multiplayer;
+namespace OpenTrenches.Common.Contracts;
 
 public enum MessageCategory : byte
 {

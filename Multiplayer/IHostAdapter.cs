@@ -1,4 +1,6 @@
 
+using OpenTrenches.Common.Contracts;
+
 namespace OpenTrenches.Common.Multiplayer;
 
 /// <summary>

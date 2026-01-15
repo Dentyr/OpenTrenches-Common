@@ -1,6 +1,7 @@
 
 using LiteNetLib;
 using LiteNetLib.Utils;
+using OpenTrenches.Common.Contracts;
 
 namespace OpenTrenches.Common.Multiplayer;
 

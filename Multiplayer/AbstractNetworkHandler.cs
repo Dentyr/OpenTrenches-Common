@@ -1,6 +1,4 @@
-using System;
-using System.Numerics;
-using OpenTrenches.Common.Multiplayer;
+using OpenTrenches.Common.Contracts;
 
 namespace OpenTrenches.Common.Multiplayer;
 

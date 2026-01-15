@@ -4,7 +4,7 @@ using MessagePack;
 using MessagePack.Formatters;
 using MessagePack.Resolvers;
 
-namespace OpenTrenches.Common.Multiplayer;
+namespace OpenTrenches.Common.Contracts;
 
 /// <summary>
 /// Message pack serialization and deserialization service using custom options
