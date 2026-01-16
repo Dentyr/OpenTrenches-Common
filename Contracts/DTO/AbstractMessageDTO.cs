@@ -15,8 +15,11 @@ public class InputStatusDTO : AbstractStreamDTO
 {
     [Key(0)]
     public required UserKey[] Keys;
+    /// <summary>
+    /// Where the mouse is targeting in-world
+    /// </summary>
     [Key(1)]
-    public required Vector2 MousePos;
+    public required Vector3 MousePos;
 }
 
 public enum UserKey : byte
