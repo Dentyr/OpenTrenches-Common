@@ -7,7 +7,7 @@ namespace OpenTrenches.Common.Contracts;
 [Union(0, typeof(CreateDatagram))]
 [Union(1, typeof(UpdateDatagram))]
 [Union(2, typeof(StreamDatagram))]
-[Union(3, typeof(MessageDatagram))]
+[Union(3, typeof(CommandDatagram))]
 public abstract class Datagram() {}
 
 /// <summary>
@@ -23,12 +23,10 @@ public interface IStreamedDatagram{}
 /// Datagram for generic streamed data
 /// </summary>
 [MessagePackObject]
-public class StreamDatagram(StreamCategory StreamCategory, byte[] Item) : Datagram, IStreamedDatagram
+public class StreamDatagram(AbstractStreamDTO DTO) : Datagram, IStreamedDatagram
 {
     [Key(0)]
-    public StreamCategory StreamCategory { get; } = StreamCategory;
-    [Key(1)]
-    public byte[] Item { get; } = Item;
+    public AbstractStreamDTO DTO { get; } = DTO;
 }
 
 
@@ -36,32 +34,24 @@ public class StreamDatagram(StreamCategory StreamCategory, byte[] Item) : Datagr
 /// Datagram for generic messages
 /// </summary>
 [MessagePackObject]
-public class MessageDatagram(MessageCategory MessageCategory, byte[] Item) : Datagram, IMessageDatagram
+public class CommandDatagram(AbstractCommandDTO DTO) : Datagram, IMessageDatagram
 {
     [Key(0)]
-    public MessageCategory MessageCategory { get; } = MessageCategory;
-    [Key(1)]
-    public byte[] Item { get; } = Item;
+    public AbstractCommandDTO DTO { get; } = DTO;
 }
 
 
 [MessagePackObject]
-public class CreateDatagram(ObjectCategory TargetType, AbstractDTO Item) : Datagram, IMessageDatagram
+public class CreateDatagram(AbstractDTO Item) : Datagram, IMessageDatagram
 {
     [Key(0)]
-    public ObjectCategory TargetType { get; } = TargetType;
-    [Key(1)]
     public AbstractDTO DTO { get; } = Item;
 }
 
 
 [MessagePackObject]
-public class UpdateDatagram(ObjectCategory TargetType, ushort TargetId, Update Update) : Datagram, IStreamedDatagram
+public class UpdateDatagram(AbstractUpdateDTO Update) : Datagram, IStreamedDatagram
 {
     [Key(0)]
-    public ObjectCategory TargetType { get; } = TargetType;
-    [Key(1)]
-    public ushort TargetId = TargetId;
-    [Key(2)]
-    public Update Update { get; } = Update;
+    public AbstractUpdateDTO Update { get; } = Update;
 }

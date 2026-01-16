@@ -1,5 +1,6 @@
 
 using OpenTrenches.Common.Contracts;
+using OpenTrenches.Common.Contracts.DTO;
 
 namespace OpenTrenches.Common.Multiplayer;
 
@@ -40,4 +41,9 @@ public interface IServerNetworkAdapter : IHostNetworkAdapter
     public event Action<INetworkConnectionAdapter> ConnectedEvent;
 
     public void Send(Datagram datagram);
+    
+    public void Send(AbstractUpdateDTO dTO) =>  Send(new UpdateDatagram(dTO));
+    public void Send(AbstractDTO dTO) =>  Send(new CreateDatagram(dTO));
+    public void Send(AbstractCommandDTO dTO) =>  Send(new CommandDatagram(dTO));
+    public void Send(AbstractStreamDTO dTO) =>  Send(new StreamDatagram(dTO));
 }
