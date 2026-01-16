@@ -1,4 +1,5 @@
 using MessagePack;
+using OpenTrenches.Common.Contracts.DTO;
 
 namespace OpenTrenches.Common.Contracts;
 
@@ -43,15 +44,14 @@ public class MessageDatagram(MessageCategory MessageCategory, byte[] Item) : Dat
     public byte[] Item { get; } = Item;
 }
 
+
 [MessagePackObject]
-public class CreateDatagram(ObjectCategory TargetType, ushort TargetId, byte[] Item) : Datagram, IMessageDatagram
+public class CreateDatagram(ObjectCategory TargetType, AbstractDTO Item) : Datagram, IMessageDatagram
 {
     [Key(0)]
     public ObjectCategory TargetType { get; } = TargetType;
     [Key(1)]
-    public ushort TargetId { get; } = TargetId;
-    [Key(2)]
-    public byte[] Value { get; } = Item;
+    public AbstractDTO DTO { get; } = Item;
 }
 
 

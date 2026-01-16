@@ -2,12 +2,6 @@ using MessagePack;
 
 namespace OpenTrenches.Common.Contracts;
 
-public interface IUpdateable<UpdateType>
-{
-    public void Update(Update update);
-    public Update GetUpdate(UpdateType type);
-}
-
 [MessagePackObject]
 public class Update
 {
