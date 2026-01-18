@@ -18,7 +18,10 @@ public class CharacterDTO(ushort ID, Vector3 Position, float Health) : AbstractD
 public enum CharacterAttribute : byte
 {
     Position,
+    Direction,
     Health,
+    Cooldown,
+    State
 }
 
 
