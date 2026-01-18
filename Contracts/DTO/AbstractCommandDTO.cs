@@ -5,6 +5,7 @@ namespace OpenTrenches.Common.Contracts.DTO;
 
 [MessagePackObject]
 [Union(0, typeof(SetPlayerCommandDTO))]
+[Union(10, typeof(ProjectileNotificationCommand))]
 public abstract class AbstractCommandDTO
 {
     
