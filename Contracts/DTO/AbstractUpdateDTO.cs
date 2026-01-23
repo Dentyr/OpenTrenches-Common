@@ -5,6 +5,7 @@ namespace OpenTrenches.Common.Contracts.DTO;
 
 [MessagePackObject]
 [Union(0, typeof(CharacterUpdateDTO))]
+[Union(10, typeof(WorldGridAttributeUpdateDTO))]
 public abstract class AbstractUpdateDTO
 {
     [IgnoreMember]
