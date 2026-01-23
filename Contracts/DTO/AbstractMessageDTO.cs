@@ -31,4 +31,5 @@ public enum UserKey : byte
     LMB,
     RMB,
     R,
+    Build
 }

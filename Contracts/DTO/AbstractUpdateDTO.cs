@@ -5,18 +5,17 @@ namespace OpenTrenches.Common.Contracts.DTO;
 
 [MessagePackObject]
 [Union(0, typeof(CharacterUpdateDTO))]
-public abstract class AbstractUpdateDTO(byte[] Payload)
+public abstract class AbstractUpdateDTO
 {
-    [Key(1)]
-    public byte[] Payload { get; } = Payload;
-
     [IgnoreMember]
     public virtual bool Streamed => false;
 }
 
 
-public abstract class AbstractUpdateDTO<TAtt>(TAtt Attribute, byte[] Payload) : AbstractUpdateDTO(Payload) where TAtt : struct, Enum
+public abstract class AbstractUpdateDTO<TAtt>(TAtt Attribute, byte[] Payload) : AbstractUpdateDTO where TAtt : struct, Enum
 {
     [Key(0)]
     public TAtt Attribute { get; } = Attribute;
+    [Key(1)]
+    public byte[] Payload { get; } = Payload;
 }
