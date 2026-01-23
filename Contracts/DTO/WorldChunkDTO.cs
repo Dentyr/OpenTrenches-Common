@@ -4,10 +4,10 @@ using MessagePack;
 namespace OpenTrenches.Common.Contracts.DTO;
 
 [MessagePackObject]
-public class WorldChunkDTO(byte[][] Gridmap, byte X, byte Y) : AbstractDTO
+public class WorldChunkDTO(GridTerrain[][] Gridmap, byte X, byte Y) : AbstractDTO
 {
     [Key(0)]
-    public byte[][] Gridmap { get; } = Gridmap;
+    public GridTerrain[][] Gridmap { get; } = Gridmap;
     [Key(1)]
     public byte X { get; } = X;
     [Key(2)]
