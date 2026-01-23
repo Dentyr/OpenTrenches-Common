@@ -30,4 +30,6 @@ public class CharacterUpdateDTO(CharacterAttribute Attribute, byte[] Payload, us
 {
     [Key(2)]
     public ushort TargetId { get; } = TargetId;
+
+    public override bool Streamed => Attribute == CharacterAttribute.Position;
 }

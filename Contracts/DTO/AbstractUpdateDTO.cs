@@ -9,6 +9,9 @@ public abstract class AbstractUpdateDTO(byte[] Payload)
 {
     [Key(1)]
     public byte[] Payload { get; } = Payload;
+
+    [IgnoreMember]
+    public virtual bool Streamed => false;
 }
 
 

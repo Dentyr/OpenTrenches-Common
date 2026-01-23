@@ -65,8 +65,8 @@ public class LiteNetServerAdapter : IServerNetworkAdapter
 
     void IServerNetworkAdapter.Send(Datagram datagram)
     {
-        if (datagram is IStreamedDatagram) foreach (var connecttion in _adapterDictionary.Values) connecttion.Stream(Serialization.Serialize<Datagram>(datagram));
-        else if (datagram is IMessageDatagram) foreach (var connecttion in _adapterDictionary.Values) connecttion.Message(Serialization.Serialize<Datagram>(datagram));
+        if (datagram.Streamed) foreach (var connecttion in _adapterDictionary.Values) connecttion.Stream(Serialization.Serialize<Datagram>(datagram));
+        else foreach (var connecttion in _adapterDictionary.Values) connecttion.Message(Serialization.Serialize<Datagram>(datagram));
     }
 }
 

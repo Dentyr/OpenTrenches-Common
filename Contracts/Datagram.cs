@@ -8,22 +8,18 @@ namespace OpenTrenches.Common.Contracts;
 [Union(1, typeof(UpdateDatagram))]
 [Union(2, typeof(StreamDatagram))]
 [Union(3, typeof(CommandDatagram))]
-public abstract class Datagram() {}
+public abstract class Datagram()
+{
+    [IgnoreMember]
+    public virtual bool Streamed => false;
+}
 
-/// <summary>
-/// Marker Interface for datagrams that should use the ordered reliable channel
-/// </summary>
-public interface IMessageDatagram{}
-/// <summary>
-/// Marker Interface for datagrams that should use the ordered channel
-/// </summary>
-public interface IStreamedDatagram{}
 
 /// <summary>
 /// Datagram for generic streamed data
 /// </summary>
 [MessagePackObject]
-public class StreamDatagram(AbstractStreamDTO DTO) : Datagram, IStreamedDatagram
+public class StreamDatagram(AbstractStreamDTO DTO) : Datagram
 {
     [Key(0)]
     public AbstractStreamDTO DTO { get; } = DTO;
@@ -34,7 +30,7 @@ public class StreamDatagram(AbstractStreamDTO DTO) : Datagram, IStreamedDatagram
 /// Datagram for generic messages
 /// </summary>
 [MessagePackObject]
-public class CommandDatagram(AbstractCommandDTO DTO) : Datagram, IMessageDatagram
+public class CommandDatagram(AbstractCommandDTO DTO) : Datagram
 {
     [Key(0)]
     public AbstractCommandDTO DTO { get; } = DTO;
@@ -42,7 +38,7 @@ public class CommandDatagram(AbstractCommandDTO DTO) : Datagram, IMessageDatagra
 
 
 [MessagePackObject]
-public class CreateDatagram(AbstractDTO Item) : Datagram, IMessageDatagram
+public class CreateDatagram(AbstractDTO Item) : Datagram
 {
     [Key(0)]
     public AbstractDTO DTO { get; } = Item;
@@ -50,8 +46,10 @@ public class CreateDatagram(AbstractDTO Item) : Datagram, IMessageDatagram
 
 
 [MessagePackObject]
-public class UpdateDatagram(AbstractUpdateDTO Update) : Datagram, IStreamedDatagram
+public class UpdateDatagram(AbstractUpdateDTO Update) : Datagram
 {
     [Key(0)]
     public AbstractUpdateDTO Update { get; } = Update;
+
+    public override bool Streamed => Update.Streamed;
 }
