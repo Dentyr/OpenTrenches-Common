@@ -4,26 +4,24 @@ using MessagePack;
 namespace OpenTrenches.Common.Contracts.DTO;
 
 [MessagePackObject]
-public class WorldChunkDTO(GridTerrain[][] Gridmap, byte X, byte Y) : AbstractDTO
+public class WorldChunkDTO(TileRecord?[][] Gridmap, byte X, byte Y) : AbstractDTO
 {
     [Key(0)]
-    public GridTerrain[][] Gridmap { get; } = Gridmap;
+    public TileRecord?[][] Gridmap { get; } = Gridmap;
     [Key(1)]
     public byte X { get; } = X;
     [Key(2)]
     public byte Y { get; } = Y;
 }
-public enum GridTerrain : byte
+public enum TileType : byte
 {
-    Dirt,
-    Trenchground,
+    Trench,
+    
 }
 public enum GridTilettribute : byte
 {
     Terrain,
     Health,
-
-    BuildTarget,
     BuildProgress
 }
 
@@ -32,9 +30,8 @@ public enum GridTilettribute : byte
 [MessagePackObject]
 public class WorldGridAttributeUpdateDTO(GridTilettribute Attribute, byte ChunkX, byte ChunkY, byte X, byte Y, byte[] Payload) : AbstractUpdateDTO
 {
-    public static WorldGridAttributeUpdateDTO CreateTerrain(byte ChunkX, byte ChunkY, byte X, byte Y, GridTerrain Target) => new(GridTilettribute.Terrain, ChunkX, ChunkY, X, Y, Serialization.Serialize(Target));
+    public static WorldGridAttributeUpdateDTO CreateTerrain(byte ChunkX, byte ChunkY, byte X, byte Y, TileType Target) => new(GridTilettribute.Terrain, ChunkX, ChunkY, X, Y, Serialization.Serialize(Target));
     public static WorldGridAttributeUpdateDTO CreateHealth(byte ChunkX, byte ChunkY, byte X, byte Y, float Target) => new(GridTilettribute.Health, ChunkX, ChunkY, X, Y, Serialization.Serialize(Target));
-    public static WorldGridAttributeUpdateDTO CreateBuildTarget(byte ChunkX, byte ChunkY, byte X, byte Y, GridTerrain Target) => new(GridTilettribute.BuildTarget, ChunkX, ChunkY, X, Y, Serialization.Serialize(Target));
     public static WorldGridAttributeUpdateDTO CreateBuildProgress(byte ChunkX, byte ChunkY, byte X, byte Y, float Target) => new(GridTilettribute.BuildProgress, ChunkX, ChunkY, X, Y, Serialization.Serialize(Target));
     
     [Key(0)]
